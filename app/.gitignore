@@ -247,3 +247,5 @@ fabric.properties
 !/gradle/wrapper/gradle-wrapper.jar
 
 # End of https://www.toptal.com/developers/gitignore/api/android,androidstudio,gradle,windows,macos
+# Recursos gráficos privados (repositorio Finance-Balance-Assets)
+/brand/
