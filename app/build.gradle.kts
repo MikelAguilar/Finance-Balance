@@ -37,20 +37,18 @@ android {
     buildFeatures {
         compose = true
     }
+    // Imágenes y arte propio: viven en el repositorio privado Finance-Balance-Assets,
+    // clonado en app/brand. Guía: codigo/GUIA-recursos-graficos.md
+    sourceSets {
+        getByName("main") {
+            res.directories.add("brand/res")
+        }
+    }
 }
 
-// Imágenes y arte propio: viven en el repositorio privado Finance-Balance-Assets,
-// clonado en app/brand. Guía: codigo/GUIA-recursos-graficos.md
-val brandRes = layout.projectDirectory.dir("brand/res").asFile
-check(brandRes.isDirectory) {
+check(layout.projectDirectory.dir("brand/res").asFile.isDirectory) {
     "Falta app/brand/res. Clona el repositorio privado de imágenes en app/brand: " +
         "git clone https://github.com/MikelAguilar/Finance-Balance-Assets.git app/brand"
-}
-
-androidComponents {
-    onVariants { variant ->
-        variant.sources.res?.addStaticSourceDirectory(brandRes.path)
-    }
 }
 
 dependencies {
