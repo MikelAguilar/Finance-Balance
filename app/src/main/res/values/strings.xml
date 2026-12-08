@@ -1,3 +1,23 @@
 <resources>
     <string name="app_name">Finance Balance</string>
+    <string name="app_name_large">Balance de gastos</string>
+    
+    <!--Onboarding generals-->
+    <string name="onboarding_skip">Omitir</string>
+    <string name="onbarding_button_next">Siguiente</string>
+    <string name="onboarding_button_back">Atrás</string>
+    
+    <!--Onboarding one-->
+    <string name="onboarding_one_title">Organiza tus gastos</string>
+    <string name="onboarding_one_description">Anota cada gasto con la tarjeta, el débito o el efectivo que usaste</string>
+    
+    <!--Onboarding two-->
+    <string name="onboarding_two_title">Revisa cuánto te queda</string>
+    <string name="onboarding_two_description">Consulta lo que te queda en cada tarjeta y lo que llevas gastado en el mes</string>
+    
+    <!--Onvoarding three-->
+    <string name="onboarding_three_title">Decide con tu tope</string>
+    <string name="onboarding_three_description">Tu límite personal marca hasta dónde quieres llegar. Así sabes si conviene un gasto.</string>
+    
+    
 </resources>

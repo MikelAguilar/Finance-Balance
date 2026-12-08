@@ -52,6 +52,9 @@ check(layout.projectDirectory.dir("brand/res").asFile.isDirectory) {
 }
 
 dependencies {
+    //ConstraintLayout
+    implementation(libs.constraint.layout)
+    
     //UI
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
