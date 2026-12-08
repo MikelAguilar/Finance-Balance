@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -20,7 +18,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.miguelaguilar.financebalance.R
-import kotlin.arrayOf
 
 @Composable
 fun SplashScreen() {
@@ -56,12 +53,12 @@ fun SplashScreen() {
         content = {
             Image(
                 modifier = Modifier.size(400.dp, ),
-                painter = painterResource(if(darkTheme) R.drawable.ic_light_name else R.drawable.ic_dark_name ), contentDescription = "Finance Balance")
+                painter = painterResource( R.drawable.ic_name), contentDescription = "Finance Balance")
         }
     )
 }
 
-@Preview(showBackground = true, showSystemUi = true, uiMode = UI_MODE_NIGHT_NO)
+@Preview(showBackground = true, showSystemUi = true, uiMode = UI_MODE_NIGHT_YES)
 @Composable
 fun ShowSplashScreen(modifier: Modifier = Modifier) {
     SplashScreen()
