@@ -20,4 +20,16 @@
     <string name="onboarding_three_description">Tu límite personal marca hasta dónde quieres llegar. Así sabes si conviene un gasto.</string>
     
     
+    <!--Login screen-->
+    <string name="login_screen_header">Iniciar sesión</string>
+    <string name="login_screen_show_password">Mostrar contraseña</string>
+    <string name="login_screen_hide_password">Ocultar contraseña</string>
+    <string name="login_screen_title">Tus datos se sincronizan con tu cuenta</string>
+    <string name="login_screen_email">Correo</string>
+    <string name="login_screen_password">Contraseña</string>
+    <string name="login_screen_login_button">Iniciar sesión</string>
+    <string name="login_screen_register_button">Si no tienes cuenta, regístrate aquí</string>
+    
+    
+    
 </resources>
