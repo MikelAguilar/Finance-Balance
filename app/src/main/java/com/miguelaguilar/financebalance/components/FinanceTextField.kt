@@ -77,7 +77,7 @@ fun FinancePasswordTextField(modifier : Modifier = Modifier, state : TextFieldSt
         inputTransformation = InputTransformation { for (index in length - 1 downTo 0) if (charAt(index) == '\n' || charAt(index) == '\r') replace(index, index + 1, "") },
         shape = RoundedCornerShape(CornerSize(10.dp)),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = MaterialTheme.colorScheme.onPrimary,
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant,
             errorBorderColor = MaterialTheme.colorScheme.error,
         )
