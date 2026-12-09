@@ -9,3 +9,7 @@ object Splash {
 
 @Serializable
 object Onboarding
+
+@Serializable
+object Login{
+}
