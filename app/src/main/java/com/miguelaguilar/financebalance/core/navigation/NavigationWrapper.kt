@@ -17,10 +17,15 @@ import com.miguelaguilar.financebalance.screens.splash.SplashScreen
 fun NavigationWrapper(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
 
-    // Arranca en Onboarding mientras el Splash no tenga su lógica de salida.
-    NavHost(navController = navController, startDestination = Onboarding, modifier = modifier) {
+    NavHost(navController = navController, startDestination = Splash, modifier = modifier) {
         composable<Splash> {
-            SplashScreen()
+            SplashScreen(
+                onNext = {
+                    navController.navigate(Onboarding) {
+                        popUpTo<Splash> { inclusive = true }
+                    }
+                }
+            )
         }
         composable<Onboarding> {
             // onFinish vacío hasta que exista Iniciar sesión.
