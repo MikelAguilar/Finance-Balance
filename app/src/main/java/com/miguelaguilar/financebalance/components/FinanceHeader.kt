@@ -1,6 +1,7 @@
 package com.miguelaguilar.financebalance.components
 
 import android.content.res.Configuration.UI_MODE_NIGHT_NO
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,11 +30,11 @@ fun FinanceHeader(onFinish : () -> Unit) {
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
+        Image(
             modifier = Modifier
                 .padding(start = 16.dp
                 )
-                .size(40.dp),
+                .size(80.dp),
             painter = painterResource(R.drawable.ic_name), contentDescription = "Finance Balance")
         Spacer(modifier = Modifier.size(6.dp))
         

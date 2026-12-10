@@ -4,6 +4,7 @@ import android.R.attr.contentDescription
 import android.R.attr.text
 import android.content.res.Configuration.UI_MODE_NIGHT_NO
 import android.util.Log
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -58,8 +59,8 @@ fun LoginScreen(modifier: Modifier = Modifier, onRegisterClicked : () -> Unit) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
-                modifier = Modifier.size(120.dp),
+            Image(
+                modifier = Modifier.size(200.dp),
                 painter = painterResource(R.drawable.ic_name),
                 contentDescription = "Logo"
             )
