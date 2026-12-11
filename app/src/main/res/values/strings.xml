@@ -29,6 +29,9 @@
     <string name="login_screen_password">Contraseña</string>
     <string name="login_screen_login_button">Iniciar sesión</string>
     <string name="login_screen_register_button">Si no tienes cuenta, regístrate aquí</string>
+
+    <string name="biometric_prompt_title">Desbloquea Finance Balance</string>
+    <string name="biometric_prompt_cancel">Cancelar</string>
     
     
     

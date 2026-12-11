@@ -36,6 +36,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     // Imágenes y arte propio: viven en el repositorio privado Finance-Balance-Assets,
     // clonado en app/brand. Guía: codigo/GUIA-recursos-graficos.md
@@ -97,8 +98,26 @@ dependencies {
     //Retrofit
     implementation(libs.retrofit)
     implementation(libs.retrofit.adapter)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
 
     //Lottie
     implementation(libs.lottie.compose)
+    
+    //Moshi
+    implementation(libs.converter.moshi)
+    implementation(libs.moshi.kotlin)
+    ksp(libs.moshi.kotlin.codegen)
+
+    //DataStore
+    implementation(libs.datastore.preferences)
+
+    //Biometric
+    implementation(libs.biometric)
+    
+    // Hilt (Dagger 2.61) aún no lee metadatos de Kotlin 2.5: https://github.com/google/dagger/issues/5415
+    constraints {
+        ksp(libs.kotlin.metadata.jvm)
+    }
 
 }
