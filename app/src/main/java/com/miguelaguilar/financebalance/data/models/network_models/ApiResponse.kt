@@ -1,6 +1,6 @@
 package com.miguelaguilar.financebalance.data.models.network_models
 
-import com.squareup.moshi.JsonClass
+import kotlinx.serialization.Serializable
 
-@JsonClass(generateAdapter = true)
+@Serializable
 data class ApiResponse<T>(val data: T?)

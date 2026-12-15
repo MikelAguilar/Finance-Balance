@@ -3,10 +3,10 @@ package com.miguelaguilar.financebalance.data.models.network_models
 import android.util.Log
 import android.view.KeyCharacterMap.UnavailableException
 import com.miguelaguilar.financebalance.utils.LogUtils
-import com.squareup.moshi.JsonDataException
-import com.squareup.moshi.Moshi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 import org.json.JSONObject
 import retrofit2.HttpException
 import java.io.IOException
@@ -14,6 +14,16 @@ import java.lang.IllegalArgumentException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.concurrent.TimeoutException
+
+/**
+ * Configuración única de JSON para la red: la usan Retrofit (ProvideRetrofit) y parseErrorBody.
+ * - ignoreUnknownKeys: el backend puede mandar campos que la app no usa (por ejemplo token_type o errors).
+ * - explicitNulls = false: un campo nullable que no llega se lee como null, y los null no se envían.
+ */
+val networkJson: Json = Json {
+    ignoreUnknownKeys = true
+    explicitNulls = false
+}
 
 // Wrapper class to manage different states
 class NetworkResult<T>(val result: T? = null, val networkError: NetworkError? = null, ) {
@@ -133,7 +143,8 @@ private fun createError(throwable: Throwable): NetworkError {
                 }
             }
         }
-        is JsonDataException -> {
+        // Va antes de IllegalArgumentException: SerializationException hereda de ella.
+        is SerializationException -> {
             NetworkError(
                 NetworkErrorType.BAD_RESPONSE_JSON_ERROR,
                 "La respuesta no ha sido correctamente procesada.\n\nPor favor, póngase en contacto con los desarrolladores del sistema para obtener ayuda.\n\nCódigo de error: ${NetworkErrorType.BAD_RESPONSE_JSON_ERROR}"
@@ -166,10 +177,7 @@ private fun createError(throwable: Throwable): NetworkError {
 
 fun parseErrorBody(bodyResponse: String?): APIError? {
     return try {
-        bodyResponse?.let {
-            val moshiAdapter = Moshi.Builder().build().adapter(APIError::class.java)
-            moshiAdapter.fromJson(it)
-        }
+        bodyResponse?.let { networkJson.decodeFromString<APIError>(it) }
     } catch (exception: Exception) {
         //Log.e("exception", exception.message ?: "")
         null

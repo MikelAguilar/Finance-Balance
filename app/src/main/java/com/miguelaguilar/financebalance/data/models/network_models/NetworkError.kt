@@ -1,5 +1,7 @@
 package com.miguelaguilar.financebalance.data.models.network_models
 
+import kotlinx.serialization.Serializable
+
 enum class NetworkErrorType {
     CONNECTION_ERROR,
     API_ERROR,
@@ -12,8 +14,10 @@ enum class NetworkErrorType {
     ILLEGAL_ARGUMENT_ERROR
 }
 
+// Se lee del cuerpo de error del backend: {success, code, data, message, errors}; code es entero.
+@Serializable
 data class APIError(
-    val code: String,
+    val code: Int,
     val message: String
 )
 
