@@ -104,11 +104,6 @@ dependencies {
     //Lottie
     implementation(libs.lottie.compose)
     
-    //Moshi
-    implementation(libs.converter.moshi)
-    implementation(libs.moshi.kotlin)
-    ksp(libs.moshi.kotlin.codegen)
-
     //DataStore
     implementation(libs.datastore.preferences)
 
