@@ -1,4 +1,4 @@
-package com.miguelaguilar.financebalance.data.models.network_models
+package com.miguelaguilar.financebalance.data.network.network_models
 
 import kotlinx.serialization.Serializable
 
