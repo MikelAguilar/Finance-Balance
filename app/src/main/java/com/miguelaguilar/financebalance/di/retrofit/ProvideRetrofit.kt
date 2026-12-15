@@ -1,7 +1,7 @@
 package com.miguelaguilar.financebalance.di.retrofit
 
-import com.miguelaguilar.financebalance.data.models.network_models.networkJson
 import com.miguelaguilar.financebalance.data.network.api.APIService
+import com.miguelaguilar.financebalance.data.network.network_models.networkJson
 import com.miguelaguilar.financebalance.utils.BASE_URL
 import dagger.Module
 import dagger.Provides
@@ -17,7 +17,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 @Module
 @InstallIn(SingletonComponent::class)
 object ProvideRetrofit {
-    
+
     @Provides
     fun provideAPIService(retrofit : Retrofit) : APIService{
         return retrofit.create(APIService::class.java)
