@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
-fun FinanceTextField(modifier: Modifier = Modifier, text : String, placeholder : String, onTextChanged : (String) -> Unit){
+fun FinanceTextField(modifier: Modifier = Modifier, text: String, placeholder: String, isEnabled : Boolean = true,  onTextChanged: (String) -> Unit) {
     OutlinedTextField(
         value = text,
         onValueChange = { onTextChanged(it) },
@@ -44,6 +44,7 @@ fun FinanceTextField(modifier: Modifier = Modifier, text : String, placeholder :
             .fillMaxWidth(),
         singleLine = true,
         maxLines = 1,
+        enabled = isEnabled,
         shape = RoundedCornerShape(CornerSize(10.dp)),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = MaterialTheme.colorScheme.primary,
@@ -55,7 +56,7 @@ fun FinanceTextField(modifier: Modifier = Modifier, text : String, placeholder :
 }
 
 @Composable
-fun FinancePasswordTextField(modifier : Modifier = Modifier, state : TextFieldState, placeholder : String, onTextChanged : (String) -> Unit){
+fun FinancePasswordTextField(modifier: Modifier = Modifier, state: TextFieldState, placeholder: String, isEnabled : Boolean = true, onTextChanged: (String) -> Unit) {
     var passwordHidden: Boolean by rememberSaveable() { mutableStateOf(true) }
     LaunchedEffect(state) {
         snapshotFlow { state.text.toString() }.collectLatest(onTextChanged)
@@ -63,18 +64,25 @@ fun FinancePasswordTextField(modifier : Modifier = Modifier, state : TextFieldSt
     OutlinedSecureTextField(
         modifier = modifier,
         state = state,
+        enabled = isEnabled,
         placeholder = { Text(text = placeholder) },
         trailingIcon = {
             Icon(
-                painter = painterResource(if(passwordHidden) R.drawable.ic_password_visible else R.drawable.ic_password_not_visible),
-                contentDescription = if(passwordHidden) "Ocultar contraseña" else "Mostrar contraseña",
-                modifier = Modifier.clickable{
+                painter = painterResource(if (passwordHidden) R.drawable.ic_password_visible else R.drawable.ic_password_not_visible),
+                contentDescription = if (passwordHidden) "Ocultar contraseña" else "Mostrar contraseña",
+                modifier = Modifier.clickable {
                     passwordHidden = !passwordHidden
                 }
             )
         },
-        textObfuscationMode = if(passwordHidden) TextObfuscationMode.RevealLastTyped else TextObfuscationMode.Visible,
-        inputTransformation = InputTransformation { for (index in length - 1 downTo 0) if (charAt(index) == '\n' || charAt(index) == '\r') replace(index, index + 1, "") },
+        textObfuscationMode = if (passwordHidden) TextObfuscationMode.RevealLastTyped else TextObfuscationMode.Visible,
+        inputTransformation = InputTransformation {
+            for (index in length - 1 downTo 0) if (charAt(index) == '\n' || charAt(index) == '\r') replace(
+                index,
+                index + 1,
+                ""
+            )
+        },
         shape = RoundedCornerShape(CornerSize(10.dp)),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = MaterialTheme.colorScheme.primary,
@@ -87,7 +95,7 @@ fun FinancePasswordTextField(modifier : Modifier = Modifier, state : TextFieldSt
 @Preview(showBackground = true, uiMode = UI_MODE_NIGHT_NO)
 @Composable
 fun ShowTextField(modifier: Modifier = Modifier) {
-    FinanceBalanceTheme{
+    FinanceBalanceTheme {
         FinancePasswordTextField(
             modifier = Modifier,
             state = rememberTextFieldState(),
@@ -95,5 +103,5 @@ fun ShowTextField(modifier: Modifier = Modifier) {
             onTextChanged = {}
         )
     }
-    
+
 }

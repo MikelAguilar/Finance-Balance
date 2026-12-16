@@ -18,7 +18,6 @@ android {
         targetSdk = 37
         versionCode = 10001
         versionName = "1.00.01"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -104,11 +103,6 @@ dependencies {
     //Lottie
     implementation(libs.lottie.compose)
     
-    //Moshi
-    implementation(libs.converter.moshi)
-    implementation(libs.moshi.kotlin)
-    ksp(libs.moshi.kotlin.codegen)
-
     //DataStore
     implementation(libs.datastore.preferences)
 
