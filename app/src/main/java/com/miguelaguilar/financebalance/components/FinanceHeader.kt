@@ -37,8 +37,8 @@ fun FinanceHeader(onFinish : () -> Unit) {
                 .size(80.dp),
             painter = painterResource(R.drawable.ic_name), contentDescription = "Finance Balance")
         Spacer(modifier = Modifier.size(6.dp))
-        
-        FinanceTextTitle(text = stringResource(R.string.app_name_large))
+
+        FinanceTextGeneralTitle(text = stringResource(R.string.app_name_large))
         Spacer(modifier = Modifier.weight(1f))
         
         FinanceTextClickable(
