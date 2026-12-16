@@ -11,17 +11,16 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class LoginServiceImpl @Inject constructor(
-    private val api : APIService
+    private val api: APIService
 ) : LoginService {
     override suspend fun doLogin(request: LoginRequestModel): ServerResponse<LoginResponseModel> {
-        return withContext(Dispatchers.IO){
-            val response = safeApiCall(apiCall = { api.doLogin(request)})
-            if(!response.isError) response.result ?: ServerResponse()
-            else genericErrorServerResponse<LoginResponseModel>(
+        val response = safeApiCall(apiCall = { api.doLogin(request) })
+        return if (response.isError) {
+            genericErrorServerResponse<LoginResponseModel>(
                 response.requiredError.code,
                 response.requiredError.type,
                 response.requiredError.rawError ?: ""
             )
-        }
+        } else response.requiredResult
     }
 }

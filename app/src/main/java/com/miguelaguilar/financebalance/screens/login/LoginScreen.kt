@@ -22,14 +22,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.miguelaguilar.financebalance.R
 import com.miguelaguilar.financebalance.components.FinanceGeneralButton
+import com.miguelaguilar.financebalance.components.FinanceGeneralLoadingButton
 import com.miguelaguilar.financebalance.components.FinancePasswordTextField
 import com.miguelaguilar.financebalance.components.FinanceTextDescription
 import com.miguelaguilar.financebalance.components.FinanceTextField
@@ -39,23 +44,34 @@ import com.miguelaguilar.financebalance.components.FinanceTranslucentButton
 import com.miguelaguilar.financebalance.ui.theme.FinanceBalanceTheme
 
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier, onRegisterClicked : () -> Unit) {
+fun LoginScreen(
+    modifier: Modifier = Modifier, 
+    loginViewModel : LoginViewModel = hiltViewModel(),
+    onRegisterClicked: () -> Unit) {
+    
+    val uiState by loginViewModel.state.collectAsStateWithLifecycle()
+    
     Column(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        
-    ) {
+
+        ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             FinanceTextGeneralTitle(
                 text = stringResource(R.string.login_screen_header)
             )
         }
-        
+
         Column(
-            modifier = modifier.fillMaxSize().padding(16.dp),
+            modifier = modifier
+                .fillMaxSize()
+                .padding(16.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -73,45 +89,50 @@ fun LoginScreen(modifier: Modifier = Modifier, onRegisterClicked : () -> Unit) {
 
             FinanceTextField(
                 modifier = Modifier.fillMaxWidth(),
-                text = "",
+                text = uiState.email,
+                isEnabled = !uiState.isLoading,
                 placeholder = stringResource(R.string.login_screen_email)
-            ){}
+            ) { loginViewModel.onEmailChange(it)}
             Spacer(modifier = Modifier.height(10.dp))
 
             FinancePasswordTextField(
                 modifier = Modifier.fillMaxWidth(),
                 state = rememberTextFieldState(),
+                isEnabled = !uiState.isLoading,
                 placeholder = stringResource(R.string.login_screen_password),
                 onTextChanged = { password ->
-                    Log.e("LoginScreen", password)
+                    loginViewModel.onPasswordChange(password)
                 }
             )
             Spacer(modifier = Modifier.height(20.dp))
 
-            FinanceGeneralButton(
+            FinanceGeneralLoadingButton(
                 modifier = Modifier.fillMaxWidth(),
-                enabled = true,
+                enabled = uiState.isLoginButtonEnabled && !uiState.isLoading,
+                isLoading = uiState.isLoading,
                 text = stringResource(R.string.login_screen_login_button),
                 color = null,
-            ){}
+            ) {
+                loginViewModel.doLogin()
+            }
             Spacer(modifier = Modifier.height(40.dp))
 
             FinanceTranslucentButton(
                 modifier = Modifier.fillMaxWidth(),
-                enabled = true,
+                enabled = !uiState.isLoading,
                 text = stringResource(R.string.login_screen_register_button),
                 color = null
             ) { onRegisterClicked() }
         }
     }
-    
+
 }
 
 @Preview(showBackground = true, uiMode = UI_MODE_NIGHT_NO)
 @Composable
 fun ShowLoginScreen(modifier: Modifier = Modifier) {
-    FinanceBalanceTheme{
-        LoginScreen(){}
+    FinanceBalanceTheme {
+        LoginScreen() {}
     }
-    
+
 }
