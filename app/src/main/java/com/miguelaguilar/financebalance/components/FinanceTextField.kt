@@ -31,14 +31,22 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.miguelaguilar.financebalance.R
 import com.miguelaguilar.financebalance.ui.theme.FinanceBalanceTheme
+import com.miguelaguilar.financebalance.utils.filterNoEmojis
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
-fun FinanceTextField(modifier: Modifier = Modifier, text: String, placeholder: String, isEnabled : Boolean = true,  onTextChanged: (String) -> Unit) {
+fun FinanceTextField(
+    modifier: Modifier = Modifier,
+    text: String,
+    placeholder: String,
+    isEnabled: Boolean = true,
+    inputTransformation: (String) -> String = { it },
+    onTextChanged: (String) -> Unit
+) {
     OutlinedTextField(
         value = text,
-        onValueChange = { onTextChanged(it) },
+        onValueChange = { onTextChanged(inputTransformation(it)) },
         placeholder = { Text(text = placeholder) },
         modifier = modifier
             .fillMaxWidth(),
@@ -77,6 +85,7 @@ fun FinancePasswordTextField(modifier: Modifier = Modifier, state: TextFieldStat
         },
         textObfuscationMode = if (passwordHidden) TextObfuscationMode.RevealLastTyped else TextObfuscationMode.Visible,
         inputTransformation = InputTransformation {
+            filterNoEmojis()
             for (index in length - 1 downTo 0) if (charAt(index) == '\n' || charAt(index) == '\r') replace(
                 index,
                 index + 1,

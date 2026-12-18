@@ -34,5 +34,18 @@
     <string name="biometric_prompt_cancel">Cancelar</string>
     
     
+    <!--Register screen-->
+    <string name="register_screen_header">Crear cuenta</string>
+    <string name="register_screen_name">Nombre</string>
+    <string name="register_screen_last_name">Apellido</string>
+    <string name="register_screen_email">Correo electrónico</string>
+    <string name="register_screen_password">Contraseña</string>
+    <string name="register_screen_confirm_password">Confirma contraseña</string>
+    <string name="register_screen_password_mismatch_error">Las contraseñas no coinciden</string>
+    <string name="register_screen_password_length">La contraseña debe tener al menos 8 caractéres</string>
+    <string name="register_screen_register_confirmation">Cuenta creaada correctamente</string>
+    <string name="register_screen_register_confirmation_description">Ahora puedes iniciar sesión con tu correo y contraseña</string>
+    <string name="register_screen_register_button">Crear cuenta</string>
+    <string name="register_screen_login_button">Si ya tienes cuenta, inicia sesión aquí</string>
     
 </resources>

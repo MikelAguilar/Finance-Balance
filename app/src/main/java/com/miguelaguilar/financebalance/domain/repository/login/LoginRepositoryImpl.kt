@@ -1,4 +1,4 @@
-package com.miguelaguilar.financebalance.domain.login
+package com.miguelaguilar.financebalance.domain.repository.login
 
 import com.miguelaguilar.financebalance.data.models.login.LoginRequestModel
 import com.miguelaguilar.financebalance.data.service.login.LoginService

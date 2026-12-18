@@ -5,6 +5,8 @@ import com.miguelaguilar.financebalance.data.models.auth.TokenResponse
 import com.miguelaguilar.financebalance.data.network.network_models.ApiResponse
 import com.miguelaguilar.financebalance.data.models.login.LoginRequestModel
 import com.miguelaguilar.financebalance.data.models.login.LoginResponseModel
+import com.miguelaguilar.financebalance.data.models.register.RegisterRequestModel
+import com.miguelaguilar.financebalance.data.models.register.RegisterResponseModel
 import com.miguelaguilar.financebalance.data.server_response.ServerResponse
 import retrofit2.Call
 import retrofit2.Response
@@ -17,6 +19,7 @@ interface APIService {
     companion object {
         const val REFRESH_PATH = "auth/sessions/refresh"
         const val LOGIN = "auth/sessions"
+        const val REGISTER = "auth/register"
     }
 
     // Síncrono: lo llama TokenAuthenticator, que ya corre en un hilo de OkHttp.
@@ -30,5 +33,6 @@ interface APIService {
     @POST(LOGIN)
     suspend fun doLogin(@Body request : LoginRequestModel) : ServerResponse<LoginResponseModel>
 
-    
+    @POST(REGISTER)
+    suspend fun doRegister(@Body request : RegisterRequestModel) : ServerResponse<RegisterResponseModel>
 }
