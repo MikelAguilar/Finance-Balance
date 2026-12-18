@@ -11,6 +11,7 @@ import com.miguelaguilar.financebalance.screens.onboarding.OnboardingMain
 import com.miguelaguilar.financebalance.screens.onboarding.OnboardingOne
 import com.miguelaguilar.financebalance.screens.onboarding.OnboardingThree
 import com.miguelaguilar.financebalance.screens.onboarding.OnboardingTwo
+import com.miguelaguilar.financebalance.screens.register.RegisterScreen
 import com.miguelaguilar.financebalance.screens.splash.SplashScreen
 
 @Composable
@@ -27,6 +28,7 @@ fun NavigationWrapper(modifier: Modifier = Modifier) {
                 }
             )
         }
+        
         composable<Onboarding> {
             // onFinish vacío hasta que exista Iniciar sesión.
             OnboardingMain(pages = listOf({ OnboardingOne() }, { OnboardingTwo() }, { OnboardingThree() }), onFinish = {
@@ -36,6 +38,10 @@ fun NavigationWrapper(modifier: Modifier = Modifier) {
         
         composable<Login> {
             LoginScreen(){}
+        }
+        
+        composable<Register> {
+            RegisterScreen(onRegister = { navController.navigate(Login)}, onLoginClicked = { navController.navigate(Login)})
         }
     }
 }

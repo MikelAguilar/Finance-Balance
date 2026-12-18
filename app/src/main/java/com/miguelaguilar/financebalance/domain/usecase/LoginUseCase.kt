@@ -3,8 +3,7 @@ package com.miguelaguilar.financebalance.domain.usecase
 import com.miguelaguilar.financebalance.data.models.login.LoginRequestModel
 import com.miguelaguilar.financebalance.domain.entities.LoginDomain
 import com.miguelaguilar.financebalance.domain.error_manage.DomainResult
-import com.miguelaguilar.financebalance.domain.login.LoginRepository
-import com.miguelaguilar.financebalance.domain.login.LoginRepositoryImpl
+import com.miguelaguilar.financebalance.domain.repository.login.LoginRepository
 import javax.inject.Inject
 
 class LoginUseCase @Inject constructor(

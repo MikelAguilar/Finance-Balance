@@ -9,6 +9,8 @@ import com.miguelaguilar.financebalance.domain.error_manage.DomainResult
 import com.miguelaguilar.financebalance.domain.usecase.LoginUseCase
 import com.miguelaguilar.financebalance.utils.DEVICE_ID
 import com.miguelaguilar.financebalance.utils.DEVICE_NAME
+import com.miguelaguilar.financebalance.utils.isValidEmail
+import com.miguelaguilar.financebalance.utils.isValidPassword
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -71,8 +73,7 @@ class LoginViewModel @Inject constructor(
         _uiState.update { it.copy(isLoginButtonEnabled =  enableLogin) }
     }
     
-    private fun isValidEmail(email : String) : Boolean = Patterns.EMAIL_ADDRESS.matcher(email).matches()
-    private fun isValidPassword(pass : String) : Boolean = pass.length >= 8
+    
 
     private companion object {
         const val MINIMUM_LOADING_DURATION_MS = 3_000L
